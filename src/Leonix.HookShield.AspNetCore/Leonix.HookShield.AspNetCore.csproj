@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Leonix.HookShield.AspNetCore</PackageId>
+    <Description>Receive signed webhooks in ASP.NET Core. Verifies Standard Webhooks signatures and hands the payload to your handler.</Description>
+    <PackageTags>$(PackageTags);aspnetcore;webhooks;standard-webhooks</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Leonix.HookShield\Leonix.HookShield.csproj" />
+  </ItemGroup>
+
+</Project>

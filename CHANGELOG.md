@@ -12,10 +12,12 @@ All notable changes to HookShield are documented in this file. The format follow
 - Prototype of `Leonix.HookShield.DbRelay`: `WebhookDeliveryHandler` and `UseWebhookDelivery` to send signed webhooks
   from a DbRelay outbox. 2xx is `Delivered`; 408, 429, 5xx, timeouts and network errors are `Retry`; other 4xx are
   `DeadLetter`.
-- Tests: the signer output is checked with the Standard Webhooks reference verifier, and the sender is checked against
-  a local HTTP receiver.
+- Prototype of `Leonix.HookShield.AspNetCore`: `MapHookShieldWebhook` verifies the signature, returns 400 on a bad
+  request without calling the handler, and passes a `WebhookEvent` with `WebhookId`, `Payload` and `Timestamp`.
+- Tests: the signer output is checked with the Standard Webhooks reference verifier, the sender is checked against
+  a local HTTP receiver, and the endpoint helper is checked with real HTTP requests against a local ASP.NET Core host.
 
 ### Known gaps
 
 - No package is published to nuget.org yet.
-- No `Leonix.HookShield.AspNetCore` endpoint helper yet.
+- No provider presets (Stripe, GitHub).
