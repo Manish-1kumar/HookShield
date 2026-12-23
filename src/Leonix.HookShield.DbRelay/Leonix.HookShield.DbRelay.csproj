@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Leonix.HookShield.DbRelay</PackageId>
+    <Description>Send signed webhooks from a DbRelay transactional outbox. This bridge is the only HookShield package that depends on DbRelay.</Description>
+    <PackageTags>$(PackageTags);webhooks;outbox;dbrelay;standard-webhooks</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DbRelay" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Leonix.HookShield\Leonix.HookShield.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Leonix.HookShield/Leonix.HookShield.csproj" />
+    <Project Path="src/Leonix.HookShield.DbRelay/Leonix.HookShield.DbRelay.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Leonix.HookShield.Tests/Leonix.HookShield.Tests.csproj" />
+    <Project Path="tests/Leonix.HookShield.DbRelay.Tests/Leonix.HookShield.DbRelay.Tests.csproj" />
+  </Folder>
+</Solution>

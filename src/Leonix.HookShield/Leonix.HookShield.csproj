@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Leonix.HookShield</PackageId>
+    <Description>Sign and verify webhooks in the Standard Webhooks format. Wraps the official StandardWebhooks.StandardWebhooks library.</Description>
+    <PackageTags>$(PackageTags);webhooks;standard-webhooks;hmac;signature;verification</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="StandardWebhooks.StandardWebhooks" />
+  </ItemGroup>
+
+</Project>
