@@ -34,7 +34,7 @@
 
   <ItemGroup>
     <!-- A package-specific README: nuget.org cannot resolve the repository README's relative links. -->
-    <None Include="$(MSBuildThisFileDirectory)PACKAGE_README.md" Pack="true" PackagePath="\README.md" Visible="false" />
+    <None Include="$(MSBuildProjectDirectory)/PACKAGE_README.md" Condition="Exists('$(MSBuildProjectDirectory)/PACKAGE_README.md')" Pack="true" PackagePath="\README.md" Visible="false" />
   </ItemGroup>
 
 </Project>
