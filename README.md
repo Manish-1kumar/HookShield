@@ -90,6 +90,7 @@ and the bridge builds against it. After the first OnceGuard release, it becomes 
 | [Architecture](docs/architecture.md) | Packages, flows and dependency rules |
 | [Reliability](docs/reliability.md) | Each guarantee and the test that proves it |
 | [Troubleshooting](docs/troubleshooting.md) | Response codes, dead letters and common errors |
+| [Performance](docs/performance.md) | Measured signing, verification and endpoint results |
 
 ## Limits
 
