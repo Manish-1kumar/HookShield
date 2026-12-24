@@ -56,7 +56,7 @@ The sender reads these values from each `OutboxMessage`:
 | `Id` | Used as `webhook-id` | Not checked here; receivers reject a `webhook-id` longer than 200 characters |
 
 Retries, backoff, `DeliveryTimeout`, `MaxAttempts` and dead-lettering are DbRelay settings. See the DbRelay
-[configuration guide](../dbrelay/configuration.html) and set them with `relay.ConfigureRetry(...)` and
+[configuration guide](../dbrelay/configuration.md) and set them with `relay.ConfigureRetry(...)` and
 `relay.ConfigureDispatcher(...)`.
 
 ## Delivery outcomes
