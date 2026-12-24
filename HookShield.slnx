@@ -11,4 +11,7 @@
     <Project Path="tests/Leonix.HookShield.OnceGuard.Tests/Leonix.HookShield.OnceGuard.Tests.csproj" />
     <Project Path="tests/Leonix.HookShield.DbRelay.Tests/Leonix.HookShield.DbRelay.Tests.csproj" />
   </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Leonix.HookShield.Benchmarks/Leonix.HookShield.Benchmarks.csproj" />
+  </Folder>
 </Solution>

@@ -1,0 +1,105 @@
+name: Benchmarks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+jobs:
+  benchmarks:
+    name: Benchmarks H1-H4 (PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hookshield_bench
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+
+    env:
+      HOOKSHIELD_BENCH_POSTGRES: "Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=hookshield_bench"
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', '**/*.csproj', 'global.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Record environment
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            echo "Date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Runner: ${{ runner.os }} ${{ runner.arch }} ${{ runner.name }}"
+            uname -a
+            nproc
+            free -h
+            dotnet --version
+            docker exec ${{ job.services.postgres.id }} psql -U postgres -tAc "SELECT version();"
+          } | tee environment.txt
+
+      - name: Build benchmarks
+        run: dotnet build benchmarks/Leonix.HookShield.Benchmarks/Leonix.HookShield.Benchmarks.csproj -c Release
+
+      - name: H1, H2, H3 micro-benchmarks
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet run -c Release --no-build --project benchmarks/Leonix.HookShield.Benchmarks -- \
+            --filter '*' --exporters json markdown | tee bdn.txt
+          test -n "$(ls BenchmarkDotNet.Artifacts/results/*.md 2>/dev/null)" || {
+            echo "::error::BenchmarkDotNet produced no results"; exit 1;
+          }
+
+      - name: H4 endpoint throughput (no database)
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet run -c Release --no-build --project benchmarks/Leonix.HookShield.Benchmarks -- \
+            --throughput plain 30 | tee h4-plain.txt
+
+      - name: H4 endpoint throughput (first deliveries)
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet run -c Release --no-build --project benchmarks/Leonix.HookShield.Benchmarks -- \
+            --throughput distinct 30 | tee h4-distinct.txt
+
+      - name: H4 endpoint throughput (duplicates)
+        shell: bash
+        run: |
+          set -o pipefail
+          dotnet run -c Release --no-build --project benchmarks/Leonix.HookShield.Benchmarks -- \
+            --throughput duplicate 30 | tee h4-duplicate.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: benchmark-results
+          path: |
+            environment.txt
+            bdn.txt
+            h4-*.txt
+            BenchmarkDotNet.Artifacts
+          if-no-files-found: ignore

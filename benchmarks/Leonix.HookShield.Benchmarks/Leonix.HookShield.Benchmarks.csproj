@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>$(LeonixLibraryTargetFrameworks)</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Npgsql" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Leonix.HookShield\Leonix.HookShield.csproj" />
+    <ProjectReference Include="..\..\src\Leonix.HookShield.AspNetCore\Leonix.HookShield.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Leonix.HookShield.OnceGuard\Leonix.HookShield.OnceGuard.csproj" />
+    <!-- The OnceGuard bridge builds against the pinned submodule, same as the library and tests. -->
+    <ProjectReference Include="..\..\external\onceguard\src\Leonix.OnceGuard.PostgreSql\Leonix.OnceGuard.PostgreSql.csproj" />
+  </ItemGroup>
+
+</Project>
