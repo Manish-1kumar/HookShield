@@ -1,9 +1,6 @@
-using System.Globalization;
-using System.Text;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
-using StandardWebhooks.Exceptions;
 
 namespace Leonix.HookShield.AspNetCore;
 
@@ -43,29 +40,13 @@ public static class HookShieldEndpointExtensions
 
         return endpoints.MapPost(pattern, async (HttpContext context) =>
         {
-            string payload;
-            using (var reader = new StreamReader(context.Request.Body, Encoding.UTF8))
-            {
-                payload = await reader.ReadToEndAsync(context.RequestAborted).ConfigureAwait(false);
-            }
-
-            try
-            {
-                verifier.Verify(payload.AsSpan(), name =>
-                    context.Request.Headers.TryGetValue(name, out var value) ? value.ToString() : null);
-            }
-            catch (WebhookVerificationException)
+            var webhook = await WebhookRequest.ReadVerifiedAsync(context, verifier).ConfigureAwait(false);
+            if (webhook is null)
             {
                 return Results.BadRequest();
             }
 
-            var timestampText = context.Request.Headers[SignedWebhookHeaders.TimestampHeader].ToString();
-            var timestamp = long.TryParse(timestampText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var seconds)
-                ? DateTimeOffset.FromUnixTimeSeconds(seconds)
-                : DateTimeOffset.UnixEpoch;
-            var webhookId = context.Request.Headers[SignedWebhookHeaders.IdHeader].ToString();
-
-            await handler(new WebhookEvent(webhookId, payload, timestamp), context.RequestAborted).ConfigureAwait(false);
+            await handler(webhook, context.RequestAborted).ConfigureAwait(false);
             return Results.NoContent();
         });
     }

@@ -1,0 +1,3 @@
+[submodule "external/onceguard"]
+	path = external/onceguard
+	url = https://github.com/Manish-1kumar/OnceGuard.git

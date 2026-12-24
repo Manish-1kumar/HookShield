@@ -24,8 +24,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    # PostgreSQL for the OnceGuard replay protection tests. The pinned OnceGuard submodule provides the store.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hookshield_tests
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+
+    env:
+      HOOKSHIELD_TEST_POSTGRES: "Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=hookshield_tests"
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: recursive
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
@@ -46,7 +62,7 @@ jobs:
       - name: Build
         run: dotnet build HookShield.slnx -c Release --no-restore
 
-      - name: Test (unit and local HTTP receiver)
+      - name: Test (unit, local HTTP receiver, PostgreSQL replay protection)
         run: dotnet test --solution HookShield.slnx -c Release --no-build --results-directory TestResults
 
       - name: Dependency vulnerability report (direct and transitive)

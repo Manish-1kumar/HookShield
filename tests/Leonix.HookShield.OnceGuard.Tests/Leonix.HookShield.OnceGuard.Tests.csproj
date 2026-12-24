@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Npgsql" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Leonix.HookShield.OnceGuard\Leonix.HookShield.OnceGuard.csproj" />
+    <ProjectReference Include="..\..\src\Leonix.HookShield.AspNetCore\Leonix.HookShield.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Leonix.HookShield\Leonix.HookShield.csproj" />
+    <ProjectReference Include="..\..\external\onceguard\src\Leonix.OnceGuard.PostgreSql\Leonix.OnceGuard.PostgreSql.csproj" />
+  </ItemGroup>
+
+</Project>

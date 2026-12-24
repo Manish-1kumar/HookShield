@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Leonix.HookShield.OnceGuard</PackageId>
+    <Description>Replay protection for incoming HookShield webhooks. Claims each webhook-id with OnceGuard in the same database transaction as your handler's writes. This bridge is the only HookShield package that depends on OnceGuard.</Description>
+    <PackageTags>$(PackageTags);aspnetcore;webhooks;replay-protection;onceguard;idempotency;standard-webhooks</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      OnceGuard is not published on nuget.org yet. The pinned git submodule keeps the prototype buildable. After the first
+      OnceGuard release, remove external/onceguard and use a PackageReference to Leonix.OnceGuard instead.
+    -->
+    <ProjectReference Include="..\..\external\onceguard\src\Leonix.OnceGuard\Leonix.OnceGuard.csproj" />
+    <ProjectReference Include="..\Leonix.HookShield.AspNetCore\Leonix.HookShield.AspNetCore.csproj" />
+  </ItemGroup>
+
+</Project>

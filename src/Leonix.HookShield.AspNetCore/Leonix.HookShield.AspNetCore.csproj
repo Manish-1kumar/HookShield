@@ -14,4 +14,8 @@
     <ProjectReference Include="..\Leonix.HookShield\Leonix.HookShield.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Leonix.HookShield.OnceGuard" />
+  </ItemGroup>
+
 </Project>

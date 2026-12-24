@@ -2,11 +2,13 @@
   <Folder Name="/src/">
     <Project Path="src/Leonix.HookShield/Leonix.HookShield.csproj" />
     <Project Path="src/Leonix.HookShield.AspNetCore/Leonix.HookShield.AspNetCore.csproj" />
+    <Project Path="src/Leonix.HookShield.OnceGuard/Leonix.HookShield.OnceGuard.csproj" />
     <Project Path="src/Leonix.HookShield.DbRelay/Leonix.HookShield.DbRelay.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Leonix.HookShield.Tests/Leonix.HookShield.Tests.csproj" />
     <Project Path="tests/Leonix.HookShield.AspNetCore.Tests/Leonix.HookShield.AspNetCore.Tests.csproj" />
+    <Project Path="tests/Leonix.HookShield.OnceGuard.Tests/Leonix.HookShield.OnceGuard.Tests.csproj" />
     <Project Path="tests/Leonix.HookShield.DbRelay.Tests/Leonix.HookShield.DbRelay.Tests.csproj" />
   </Folder>
 </Solution>
