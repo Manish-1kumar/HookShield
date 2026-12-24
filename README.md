@@ -81,6 +81,16 @@ app.MapHookShieldOnceGuardWebhook(
 OnceGuard is not on nuget.org yet. While it is unpublished, `external/onceguard` is a git submodule at a pinned commit
 and the bridge builds against it. After the first OnceGuard release, it becomes a normal package reference.
 
+## Documents
+
+| Document | What it covers |
+|---|---|
+| [Getting started](docs/getting-started.md) | Install, sign and send, receive, replay protection |
+| [Configuration](docs/configuration.md) | Secret, headers, verification rules, delivery outcomes |
+| [Architecture](docs/architecture.md) | Packages, flows and dependency rules |
+| [Reliability](docs/reliability.md) | Each guarantee and the test that proves it |
+| [Troubleshooting](docs/troubleshooting.md) | Response codes, dead letters and common errors |
+
 ## Limits
 
 - Delivery is at-least-once. The same `webhook-id` can arrive more than once. `MapHookShieldWebhook` does not
