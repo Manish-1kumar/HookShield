@@ -2,8 +2,8 @@
 
 **Status: prototype. No package is published.** HookShield signs and verifies webhooks in the
 [Standard Webhooks](https://www.standardwebhooks.com/) format, sends them from a
-[DbRelay](https://github.com/Manish-1kumar/DbRelay) transactional outbox, receives them in ASP.NET Core, and protects
-receivers from replay with [OnceGuard](https://github.com/Manish-1kumar/OnceGuard).
+[DbRelay](https://github.com/leonix-dev/DbRelay) transactional outbox, receives them in ASP.NET Core, and protects
+receivers from replay with [OnceGuard](https://github.com/leonix-dev/OnceGuard).
 
 | Package | Role |
 |---|---|

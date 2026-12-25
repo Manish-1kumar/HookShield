@@ -22,7 +22,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- Shared tags only. Each package adds the tags of its own database or framework. -->
     <PackageTags>leonix;dotnet</PackageTags>
-    <LeonixRepositoryUrl Condition="'$(LeonixRepositoryUrl)' == ''">https://github.com/Manish-1kumar/HookShield</LeonixRepositoryUrl>
+    <LeonixRepositoryUrl Condition="'$(LeonixRepositoryUrl)' == ''">https://github.com/leonix-dev/hookshield</LeonixRepositoryUrl>
     <PackageProjectUrl>$(LeonixRepositoryUrl)</PackageProjectUrl>
     <RepositoryUrl>$(LeonixRepositoryUrl)</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

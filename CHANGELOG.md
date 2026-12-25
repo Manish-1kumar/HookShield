@@ -5,6 +5,11 @@ All notable changes to HookShield are documented in this file. The format follow
 
 ## [Unreleased]
 
+### Changed
+
+- Docs links, package metadata, the security policy and the submodule URL now use the `leonix-dev` organization
+  at https://github.com/leonix-dev/hookshield.
+
 ### Added
 
 - Prototype of `Leonix.HookShield`: `WebhookSigner` and `WebhookVerifier` over the official

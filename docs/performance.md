@@ -5,7 +5,7 @@ across machines.
 
 ## Environment (measured 2026-12-24)
 
-- **Workflow:** [`.github/workflows/benchmarks.yml`](https://github.com/Manish-1kumar/HookShield/blob/main/.github/workflows/benchmarks.yml),
+- **Workflow:** [`.github/workflows/benchmarks.yml`](https://github.com/leonix-dev/HookShield/blob/main/.github/workflows/benchmarks.yml),
   run `51654011634` on GitHub Actions.
 - **Machine:** GitHub-hosted Linux runner, Intel Xeon 6975P-C 3.84 GHz, 4 logical / 2 physical cores, 15 GiB RAM,
   Ubuntu 26.04.
@@ -65,7 +65,7 @@ client and host on this runner.
 ## Reproduce
 
 Run the **Benchmarks** workflow manually in GitHub Actions
-([`.github/workflows/benchmarks.yml`](https://github.com/Manish-1kumar/HookShield/blob/main/.github/workflows/benchmarks.yml)),
+([`.github/workflows/benchmarks.yml`](https://github.com/leonix-dev/HookShield/blob/main/.github/workflows/benchmarks.yml)),
 or run locally against a real PostgreSQL database:
 
 ```bash
